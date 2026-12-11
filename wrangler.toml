@@ -1,0 +1,17 @@
+name = "home-dues"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+not_found_handling = "none"
+run_worker_first = ["/api/*", "/s/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "home-dues"
+database_id = "PASTE-YOUR-D1-DATABASE-ID-HERE"
+
+# Checks every hour; the reminder goes out once a day at the hour you choose in Settings
+[triggers]
+crons = ["0 * * * *"]

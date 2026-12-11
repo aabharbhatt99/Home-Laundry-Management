@@ -18,7 +18,7 @@ if (!/associated with the email|You are logged in/i.test(who.stdout + who.stderr
 step('2/4 Creating the database');
 const toml = readFileSync('wrangler.toml', 'utf8');
 let id = (toml.match(/database_id\s*=\s*"([^"]+)"/) || [])[1];
-if (!id || id.startsWith('PASTE')) {
+if (false) { // database is created automatically by `wrangler deploy` (see wrangler.toml)
   const list = run(['d1', 'list', '--json']);
   try { id = JSON.parse(list.stdout).find((d) => d.name === 'home-dues')?.uuid; } catch { id = null; }
   if (!id) {
@@ -29,7 +29,7 @@ if (!id || id.startsWith('PASTE')) {
   }
   writeFileSync('wrangler.toml', toml.replace(/database_id\s*=\s*"[^"]*"/, `database_id = "${id}"`));
 }
-console.log('Database ready:', id);
+console.log('The home-dues database is created automatically on deploy.');
 
 step('3/4 Uploading the app');
 const d = run(['deploy']);

@@ -50,14 +50,10 @@ On Mac/Linux: `npm install && npm run cloudflare`.
 ```
 npm install
 npx wrangler login
-npx wrangler d1 create home-dues
-```
-
-The last command prints a `database_id`. Paste it into `wrangler.toml` in place of `PASTE-YOUR-D1-DATABASE-ID-HERE`, then run:
-
-```
 npx wrangler deploy
 ```
+
+The `home-dues` D1 database is created automatically on the first deploy.
 
 Wrangler prints your address, like `https://home-dues.<you>.workers.dev`. Open it, set the passcode and add the family. The tables are created automatically. An hourly check sends the reminder once a day at the hour you choose in the app.
 

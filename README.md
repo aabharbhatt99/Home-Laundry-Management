@@ -1,4 +1,4 @@
-# Home dues — Laundry & Dry Cleaning tracker
+# Home Laundry Management (Home dues)
 
 A mobile-first web app for the whole family. It keeps track of:
 
@@ -12,6 +12,12 @@ A mobile-first web app for the whole family. It keeps track of:
 The same code runs **at home on a Windows PC** or **on Cloudflare (free)**, so you can decide later.
 
 ---
+
+## Automatic deploys (CI/CD)
+
+This repository is connected to Cloudflare Workers Builds: every push to `main` builds and deploys the app to
+`https://home-laundry-management.<your-subdomain>.workers.dev`. Build logs are in the Cloudflare dashboard →
+Workers & Pages → home-laundry-management → Deployments. The database (D1 `home-dues`) and its data are kept between deploys.
 
 ## Option A — Run it at home (Windows PC)
 
